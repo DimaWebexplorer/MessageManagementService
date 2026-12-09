@@ -9,7 +9,15 @@ docker compose up -d
 ./gradlew bootRun
 ```
 
-Порт 9001, база `messages_db` на порту 5433. Для проверки подписок нужен запущенный UserManagementService на порту 9000.
+Порт 9001, база `messages`, схема `messages_db`, PostgreSQL на порту 5433. Для создания подписок нужен UserManagementService на порту 9000.
+
+## авторизация
+
+Spring Security OAuth2 Resource Server проверяет JWT, выданный Users. `JWT_SECRET` и `JWT_ISSUER` должны совпадать в обоих сервисах.
+
+Роли: `subscriber < producer < administrator`. Чтение сообщения и списка автора доступно без входа. Создание — для `producer` и выше; изменение и удаление — для автора сообщения или администратора. Подписки и лента — для `subscriber` и выше.
+
+Ответы: `code`, `error`, `message`, `data`; HTTP-статус соответствует результату запроса.
 
 ## ручки
 
